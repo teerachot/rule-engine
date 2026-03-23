@@ -186,28 +186,9 @@ interface Condition {
 | `regex` | Regex match | `{ field: "code", operator: "regex", value: "^[A-Z]{3}$" }` |
 | `exists` | Field exists | `{ field: "emergencyContact", operator: "exists" }` |
 
-## Nested Conditions
 
-Combine conditions with AND, OR, NOT:
 
-```typescript
-{
-  logicalOperator: "AND",
-  conditions: [
-    { field: "status", operator: "eq", value: "active" },
-    { field: "level", operator: "gte", value: 5 },
-    {
-      logicalOperator: "OR",
-      conditions: [
-        { field: "department", operator: "eq", value: "Engineering" },
-        { field: "department", operator: "eq", value: "Product" }
-      ]
-    }
-  ]
-}
-```
-
-## Pre-built HR Rules
+### Pre-built HR Rules
 
 Import from `hr-module`:
 
@@ -249,7 +230,7 @@ import {
 | Access | `grantAccess`, `setAccessExpiry` |
 | Notification | `notifyHR`, `notifyEmployee`, `notifyExecutive`, `sendNotification` |
 
-## HRRuleEngineService API
+### HRRuleEngineService API
 
 ```typescript
 const service = new HRRuleEngineService({
@@ -286,7 +267,7 @@ service.reset();
 ```
 
 
-### Using Core RuleEngine
+## Using Core RuleEngine
 
 For custom rule engines 
 
@@ -337,6 +318,26 @@ const result = await engine.evaluate("leave-rules", context);
 console.log(result.context);
 ```
 
+## Nested Conditions
+
+Combine conditions with AND, OR, NOT:
+
+```typescript
+{
+  logicalOperator: "AND",
+  conditions: [
+    { field: "status", operator: "eq", value: "active" },
+    { field: "level", operator: "gte", value: 5 },
+    {
+      logicalOperator: "OR",
+      conditions: [
+        { field: "department", operator: "eq", value: "Engineering" },
+        { field: "department", operator: "eq", value: "Product" }
+      ]
+    }
+  ]
+}
+```
 
 
 ## Rule Validation
