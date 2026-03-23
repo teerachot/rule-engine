@@ -1,0 +1,24 @@
+{
+  "name": "hr-rule-engine",
+  "version": "1.0.0",
+  "description": "JSON-based rule engine for HR business rules",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/examples/demo.js",
+    "dev": "ts-node src/examples/demo.ts",
+    "dev:validator": "ts-node src/examples/validator-demo.ts",
+    "dev:getting-started": "ts-node src/examples/getting-started.ts",
+    "dev:hr-module": "ts-node src/examples/hr-module-demo.ts",
+    "test": "jest"
+  },
+  "keywords": ["rule-engine", "hr", "business-rules", "json"],
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0",
+    "ts-node": "^10.9.0"
+  }
+}
